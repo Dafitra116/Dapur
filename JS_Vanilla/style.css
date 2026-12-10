@@ -1,0 +1,171 @@
+body{
+    background: rgb(238, 218, 218);
+}
+
+h2{
+    font-family: oswald;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    color: rgb(119, 119, 45);
+    cursor: default;
+}
+
+h1{
+    margin: 0;
+    padding: 0;
+}
+
+
+nav{
+    display: flex;
+    position: relative;
+    margin-left: auto;
+    padding: 10px;
+    border-radius: 0.5rem;
+    background: whitesmoke;
+    box-shadow: 0 0 5px 0 black;
+}
+
+.navbar{
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-contact, .btn-menu, .btn-pesan{
+    border-radius: 0.3rem;
+    border: none;
+    padding: 5px;
+    background: none;
+    font-family: oswald;
+    font-size: 14pt;
+}
+
+button:hover{
+    background: rgb(218, 218, 218);
+    cursor: pointer;
+}
+
+.logo-wa{
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+header,
+content{
+    width: 100%;
+    min-width: 400px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+header{
+    /* outline: 2px solid black; */
+    display: flex;
+    flex-direction: column;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.10),rgba(0, 0, 0, 0.35)),
+        url("src/logo-wa.png");
+
+    background-position: center, center;
+    background-repeat: no-repeat;
+    background-size: cover, 500px auto;
+    display: flex;
+    padding: 40px;
+    height: 300px;
+    font-family: oswald;
+    justify-content: center;
+    text-shadow: 0 0 5px  black;
+    color: antiquewhite;
+}
+
+.btn-menu-header{
+    border-radius: 50px;
+    border: 2px white solid;
+    width: min-content;
+    padding: 15px;
+    background: green;
+    box-shadow: 0 0 5px 0 black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+}
+
+.btn-menu-header:hover{
+    background: rgb(17, 202, 17);
+}
+
+
+content{
+    /* outline: 2px solid black; */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 15px;
+}
+
+.rekomendasi{
+    background: rgb(253, 240, 240);
+    width: 80%;
+    height: 300px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.pesan-rekomendasi{
+    display: flex;
+    flex-direction: column;
+}
+
+.text-rekomendasi{
+    font-family: oswald;
+    text-decoration: underline;
+}
+
+.p-rekomendasi{
+     color: rgb(53, 53, 53);
+     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+     margin: 0;
+}
+
+.foto-rekomendasi{
+    height: 250px;
+    width: 250px;
+}
+
+.jumlah-rekomendasi{
+    width: 16px;
+    border-radius: 0.5rem;
+    padding: 5px;
+}
+
+.jumlah-rekomendasi:focus{
+    border: 2px solid rgb(216, 216, 130);
+}
+
+.pesan{
+    border-radius: 50px;
+    border: 1px solid black;
+    padding: 5px;
+    width: fit-content;
+}
+
+.btn-pesan-rekomendasi, .btn-kurang-rekomendasi, .btn-tambah-rekomendasi{
+    border: none;
+    border-radius: 50px;
+    padding: 5px;
+}
+
+.menu{
+
+}
+
+footer{
+    /* outline: 2px solid black; */
+}
