@@ -70,7 +70,7 @@ header{
     flex-direction: column;
     background-image: 
         linear-gradient(rgba(0, 0, 0, 0.10),rgba(0, 0, 0, 0.35)),
-        url("src/logo-wa.png");
+        url("src/Logo-background.jpg");
 
     background-position: center, center;
     background-repeat: no-repeat;
