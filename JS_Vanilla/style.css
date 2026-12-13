@@ -20,11 +20,13 @@ h1{
 nav{
     display: flex;
     position: relative;
+    width: 100%;
     margin-left: auto;
     padding: 10px;
     border-radius: 0.5rem;
     background: whitesmoke;
     box-shadow: 0 0 5px 0 black;
+    box-sizing: border-box;
 }
 
 .navbar{
@@ -56,10 +58,9 @@ button:hover{
 }
 
 header,
-content{
+main{
     width: 100%;
-    min-width: 400px;
-    max-width: 800px;
+    max-width: 960px;
     margin: 0 auto;
     box-sizing: border-box;
 }
@@ -77,30 +78,47 @@ header{
     background-size: cover, 500px auto;
     display: flex;
     padding: 40px;
-    height: 300px;
+    min-height: 300px;
     font-family: oswald;
     justify-content: center;
     text-shadow: 0 0 5px  black;
     color: antiquewhite;
 }
 
+header h1{
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+}
+
 .btn-menu-header{
-    border-radius: 50px;
-    border: 2px rgb(131, 128, 128) solid;
-    width: min-content;
-    padding: 15px;
-    background: green;
-    box-shadow: 0 0 8px 0 black;
+    width: fit-content;
+    margin-top: 12px;
+    padding: 12px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+    background: rgb(34, 128, 57);
+    color: white;
     font-family: Arial, Helvetica, sans-serif;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 600;
+    text-shadow: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-menu-header:hover{
-    background: rgb(17, 202, 17);
+    background: rgb(26, 101, 45);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.btn-menu-header:focus-visible{
+    outline: 3px solid white;
+    outline-offset: 3px;
 }
 
 
-content{
+main{
     /* outline: 2px solid black; */
     display: flex;
     flex-direction: column;
@@ -108,6 +126,77 @@ content{
     justify-content: center;
     padding: 15px;
     gap: 15px;
+}
+
+.data-pembeli{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    background: rgb(253, 240, 240);
+    border: 1px solid rgb(232, 213, 213);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.judul-data-pembeli .text-rekomendasi{
+    margin: 0;
+}
+
+.judul-data-pembeli p{
+    margin: 6px 0 0;
+    color: rgb(90, 80, 80);
+    font-family: system-ui, sans-serif;
+}
+
+.kolom-data-pembeli{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field-pembeli{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-family: system-ui, sans-serif;
+    font-weight: 500;
+}
+
+.input-pembeli{
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid rgb(195, 175, 175);
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-pembeli:focus{
+    outline: none;
+    border-color: rgb(119, 119, 45);
+    box-shadow: 0 0 0 3px rgba(119, 119, 45, 0.16);
+}
+
+.btn-konfirmasi-data{
+    align-self: flex-start;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: rgb(119, 119, 45);
+    color: white;
+    font: inherit;
+}
+
+.btn-konfirmasi-data:hover{
+    background: rgb(96, 96, 35);
+}
+
+textarea.input-pembeli{
+    resize: vertical;
 }
 
 .rekomendasi,
@@ -153,6 +242,21 @@ content{
     width: 100%;
 }
 
+.btn-pesan-menu{
+    align-self: stretch;
+    padding: 14px 24px;
+    border-radius: 8px;
+    background: rgb(34, 128, 57);
+    color: white;
+    font-size: 16pt;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.btn-pesan-menu:hover{
+    background: rgb(26, 101, 45);
+}
+
 .menu-list{
     background: rgb(253, 240, 240);
     box-sizing: border-box;
@@ -178,45 +282,85 @@ content{
 }
 
 .jumlah-rekomendasi{
-    width: 16px;
-    border-radius: 0.5rem;
-    padding: 5px;
+    box-sizing: border-box;
+    width: 38px;
+    padding: 6px 2px;
+    border: 0;
+    background: transparent;
+    color: rgb(53, 53, 53);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
 }
 
 .jumlah-rekomendasi:focus{
-    border: 2px solid rgb(216, 216, 130);
+    outline: none;
 }
 
 .pesan{
-    border-radius: 50px;
-    border: 1px solid black;
-    padding: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     width: fit-content;
+    margin-top: 16px;
+    padding: 5px;
+    border: 1px solid rgb(220, 213, 190);
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.btn-pesan-rekomendasi, .btn-kurang-rekomendasi, .btn-tambah-rekomendasi{
+.btn-pesan-rekomendasi,
+.btn-kurang-rekomendasi,
+.btn-tambah-rekomendasi{
     border: none;
-    border-radius: 50px;
-    padding: 5px;
+    cursor: pointer;
+}
+
+.btn-pesan-rekomendasi{
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgb(34, 128, 57);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-pesan-rekomendasi:hover{
+    background: rgb(26, 101, 45);
+}
+
+.btn-kurang-rekomendasi,
+.btn-tambah-rekomendasi{
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgb(244, 241, 230);
+    color: rgb(87, 87, 41);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.btn-kurang-rekomendasi:hover,
+.btn-tambah-rekomendasi:hover{
+    background: rgb(230, 225, 203);
 }
 
 footer{
     /* outline: 2px solid black; */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px 15px;
+    box-sizing: border-box;
 }
 
-@media (max-width: 600px){
-    .rekomendasi,
-    .menu-item{
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
-    }
-
-    .foto-rekomendasi,
-    .foto-menu{
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1;
+@media (max-width: 760px){
+    .kolom-data-pembeli{
+        grid-template-columns: 1fr;
     }
 
     .menu-list{
@@ -226,6 +370,7 @@ footer{
 
     .menu-item{
         flex-direction: row;
+        align-items: center;
         padding: 16px 0;
     }
 
@@ -233,5 +378,59 @@ footer{
         width: 88px;
         height: 88px;
         flex: 0 0 88px;
+    }
+}
+
+@media (max-width: 560px){
+    nav{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .navbar{
+        gap: 8px;
+    }
+
+    header{
+        min-height: 260px;
+        height: auto;
+        padding: 28px 22px;
+    }
+
+    main{
+        padding: 12px;
+    }
+
+    .data-pembeli{
+        padding: 18px;
+    }
+
+    .rekomendasi{
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .foto-rekomendasi{
+        width: min(100%, 280px);
+        height: auto;
+        aspect-ratio: 1;
+        align-self: center;
+    }
+
+    .menu-list{
+        padding: 8px 12px;
+    }
+
+    .menu-item{
+        gap: 12px;
+    }
+
+    .pesan{
+        flex-wrap: wrap;
+    }
+
+    footer{
+        padding: 0 12px 12px;
     }
 }

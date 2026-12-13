@@ -1,0 +1,188 @@
+(() => {
+    // Isi nomor dengan kode negara tanpa tanda + atau spasi, contoh: "628123456789".
+    const whatsappNumber = "621992022984";
+
+    function sendWhatsAppMessage(message) {
+        if (!/^\d{10,15}$/.test(whatsappNumber)) {
+            window.alert("Isi nomor WhatsApp tujuan di konstanta whatsappNumber pada script.js.");
+            return;
+        }
+
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.location.href = url;
+    }
+
+    function getProductDetails(card) {
+        const name = card.querySelector("h2").textContent.trim();
+        const quantityInput = card.querySelector(".jumlah-rekomendasi");
+        const quantity = Number.parseInt(quantityInput.value, 10) || 0;
+
+        return { name, quantity, quantityInput };
+    }
+
+    function getBuyerDetails() {
+        const nameInput = document.querySelector("#nama-pembeli");
+        const addressInput = document.querySelector("#alamat-pembeli");
+        const name = nameInput.value.trim();
+        const address = addressInput.value.trim();
+
+        if (!name || !address) {
+            window.alert("Isi nama dan alamat pembeli terlebih dahulu.");
+            (!name ? nameInput : addressInput).focus();
+            return null;
+        }
+
+        return { name, address };
+    }
+
+    function requireBuyerConfirmation() {
+        const confirmButton = document.querySelector(".btn-konfirmasi-data");
+        if (confirmButton.getAttribute("aria-pressed") !== "true") {
+            window.alert("Tekan tombol Data sudah benar sebelum melanjutkan pesanan.");
+            confirmButton.focus();
+            return false;
+        }
+
+        return true;
+    }
+
+    function orderProduct(card) {
+        if (!requireBuyerConfirmation()) {
+            return;
+        }
+
+        const product = getProductDetails(card);
+        if (product.quantity < 1) {
+            window.alert("Pilih jumlah produk terlebih dahulu.");
+            product.quantityInput.focus();
+            return;
+        }
+
+        const buyer = getBuyerDetails();
+        if (!buyer) {
+            return;
+        }
+
+        sendWhatsAppMessage(
+            `Halo Dapur, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n- ${product.name}: ${product.quantity} pcs`
+        );
+    }
+
+    function orderSelectedProducts() {
+        if (!requireBuyerConfirmation()) {
+            return;
+        }
+
+        const quantities = new Map();
+        document.querySelectorAll(".rekomendasi, .menu-item").forEach((card) => {
+            const product = getProductDetails(card);
+            if (product.quantity > 0) {
+                quantities.set(
+                    product.name,
+                    Math.max(quantities.get(product.name) || 0, product.quantity)
+                );
+            }
+        });
+
+        if (quantities.size === 0) {
+            window.alert("Pilih jumlah produk yang ingin dipesan terlebih dahulu.");
+            document.querySelector(".jumlah-rekomendasi").focus();
+            return;
+        }
+
+        const orderLines = Array.from(quantities, ([name, quantity]) =>
+            `- ${name}: ${quantity} pcs`
+        );
+        const buyer = getBuyerDetails();
+        if (!buyer) {
+            return;
+        }
+
+        sendWhatsAppMessage(
+            `Halo Dapur, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n${orderLines.join("\n")}`
+        );
+    }
+
+    function changeQuantity(button, amount) {
+        const card = button.closest(".rekomendasi, .menu-item");
+        const product = getProductDetails(card);
+        const quantity = Math.max(0, product.quantity + amount);
+        synchronizeProductQuantity(product.name, quantity);
+    }
+
+    function synchronizeProductQuantity(name, quantity) {
+        document.querySelectorAll(".rekomendasi, .menu-item").forEach((card) => {
+            const product = getProductDetails(card);
+            if (product.name === name) {
+                product.quantityInput.value = String(quantity);
+            }
+        });
+    }
+
+    function toggleBuyerDetailsLock(button) {
+        const nameInput = document.querySelector("#nama-pembeli");
+        const addressInput = document.querySelector("#alamat-pembeli");
+        const isLocked = button.getAttribute("aria-pressed") === "true";
+
+        if (isLocked) {
+            nameInput.readOnly = false;
+            addressInput.readOnly = false;
+            button.setAttribute("aria-pressed", "false");
+            button.textContent = "Data sudah benar";
+            nameInput.focus();
+            return;
+        }
+
+        if (!nameInput.value.trim() || !addressInput.value.trim()) {
+            window.alert("Isi nama dan alamat pembeli sebelum mengunci data.");
+            (!nameInput.value.trim() ? nameInput : addressInput).focus();
+            return;
+        }
+
+        nameInput.readOnly = true;
+        addressInput.readOnly = true;
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = "Ubah data";
+    }
+
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const button = event.target.closest("button");
+        if (!button) {
+            return;
+        }
+
+        if (button.matches(".btn-konfirmasi-data")) {
+            toggleBuyerDetailsLock(button);
+        } else if (button.matches(".btn-menu, .btn-menu-header")) {
+            document.querySelector(".menu").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else if (button.matches(".btn-contact")) {
+            sendWhatsAppMessage("Halo Dapur, saya ingin bertanya tentang menu.");
+        } else if (button.matches(".btn-pesan")) {
+            orderSelectedProducts();
+        } else if (button.matches(".btn-pesan-rekomendasi")) {
+            orderProduct(button.closest(".rekomendasi, .menu-item"));
+        } else if (button.matches(".btn-kurang-rekomendasi")) {
+            changeQuantity(button, -1);
+        } else if (button.matches(".btn-tambah-rekomendasi")) {
+            changeQuantity(button, 1);
+        }
+    });
+
+    document.addEventListener("change", (event) => {
+        if (!(event.target instanceof HTMLInputElement) ||
+            !event.target.matches(".jumlah-rekomendasi")) {
+            return;
+        }
+
+        const card = event.target.closest(".rekomendasi, .menu-item");
+        const product = getProductDetails(card);
+        synchronizeProductQuantity(product.name, product.quantity);
+    });
+})();

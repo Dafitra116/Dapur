@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
         <h2>Dapur</h2>
         <div class="navbar">
             <button class="btn-contact">
-                <img src="src/image.png" class="logo-wa">
+                <img src="src/image.png" class="logo-wa" alt="">
                 Contact
             </button>
             <button class="btn-menu">Menu</button>
@@ -28,9 +28,9 @@
         <p>beli enak disini enak banget</p>
         <button class="btn-menu-header">Menu</button>
     </header>
-    <content>
+    <main>
         <div class="rekomendasi">
-            <img class="foto-rekomendasi" src="src/kentang-original.jpg" alt="">
+            <img class="foto-rekomendasi" src="src/kentang-original.jpg" alt="Keripik Kentang Original">
             <div class="pesan-rekomendasi">
                 <div class="text">
                     <h1 class="text-rekomendasi">Rekomendasi</h1>
@@ -40,7 +40,7 @@
                 <div class="pesan">
                     <button class="btn-pesan-rekomendasi">Pesan</button>
                     <button class="btn-kurang-rekomendasi">-</button>
-                    <input class="jumlah-rekomendasi" type="text">
+                    <input class="jumlah-rekomendasi" type="text" value="0" aria-label="Jumlah Keripik Kentang Original">
                     <button class="btn-tambah-rekomendasi">+</button>
                 </div>
             </div>
@@ -54,12 +54,12 @@
                     <div class="pesan-rekomendasi">
                         <div class="text">
                             <h2>Keripik Kentang Original</h2>
-                            <p class="p-rekomendasi">Keripik kentang dengan bumbu gurih original.</p>
+                            <p class="p-rekomendasi">Keripik kentang + irisan cabai + bawang goreng + bumbu gurih</p>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
                             <button class="btn-kurang-rekomendasi">-</button>
-                            <input class="jumlah-rekomendasi" type="number" min="0" value="0" aria-label="Jumlah Keripik Kentang Original">
+                            <input class="jumlah-rekomendasi" type="text" value="0" aria-label="Jumlah Keripik Kentang Original">
                             <button class="btn-tambah-rekomendasi">+</button>
                         </div>
                     </div>
@@ -69,12 +69,12 @@
                     <div class="pesan-rekomendasi">
                         <div class="text">
                             <h2>Keripik Kentang Balado</h2>
-                            <p class="p-rekomendasi">Keripik kentang renyah dengan bumbu balado pedas manis.</p>
+                            <p class="p-rekomendasi">Keripik kentang + cabai ulek</p>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
                             <button class="btn-kurang-rekomendasi">-</button>
-                            <input class="jumlah-rekomendasi" type="number" min="0" value="0" aria-label="Jumlah Keripik Kentang Balado">
+                            <input class="jumlah-rekomendasi" type="text" value="0" aria-label="Jumlah Keripik Kentang Balado">
                             <button class="btn-tambah-rekomendasi">+</button>
                         </div>
                     </div>
@@ -84,12 +84,12 @@
                     <div class="pesan-rekomendasi">
                         <div class="text">
                             <h2>Keripik Kentang Balado Teri</h2>
-                            <p class="p-rekomendasi">Keripik kentang balado dengan tambahan ikan teri gurih.</p>
+                            <p class="p-rekomendasi">Keripik kentang + cabai ulek + ikan teri</p>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
                             <button class="btn-kurang-rekomendasi">-</button>
-                            <input class="jumlah-rekomendasi" type="number" min="0" value="0" aria-label="Jumlah Keripik Kentang Balado Teri">
+                            <input class="jumlah-rekomendasi" type="text" value="0" aria-label="Jumlah Keripik Kentang Balado Teri">
                             <button class="btn-tambah-rekomendasi">+</button>
                         </div>
                     </div>
@@ -99,21 +99,38 @@
                     <div class="pesan-rekomendasi">
                         <div class="text">
                             <h2>Keripik Kentang Balado Donjer</h2>
-                            <p class="p-rekomendasi">Keripik kentang dengan bumbu balado Donjer yang khas.</p>
+                            <p class="p-rekomendasi">Keripik kentang + cabai ulek + daunn jeruk</p>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
                             <button class="btn-kurang-rekomendasi">-</button>
-                            <input class="jumlah-rekomendasi" type="number" min="0" value="0" aria-label="Jumlah Keripik Kentang Balado Donjer">
+                            <input class="jumlah-rekomendasi" type="text" value="0" aria-label="Jumlah Keripik Kentang Balado Donjer">
                             <button class="btn-tambah-rekomendasi">+</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </content>
+    </main>
     <footer>
-
+        <section class="data-pembeli" aria-labelledby="judul-data-pembeli">
+            <div class="judul-data-pembeli">
+                <h1 id="judul-data-pembeli" class="text-rekomendasi">Data Pembeli</h1>
+                <p>Lengkapi informasi ini untuk pesanan Anda.</p>
+            </div>
+            <div class="kolom-data-pembeli">
+                <div class="field-pembeli">
+                    <label for="nama-pembeli">Nama</label>
+                    <input id="nama-pembeli" class="input-pembeli" type="text" autocomplete="name" required>
+                </div>
+                <div class="field-pembeli">
+                    <label for="alamat-pembeli">Alamat</label>
+                    <textarea id="alamat-pembeli" class="input-pembeli" rows="3" autocomplete="street-address" required></textarea>
+                </div>
+            </div>
+            <button class="btn-konfirmasi-data" type="button" aria-pressed="false">Data sudah benar</button>
+            <button class="btn-pesan btn-pesan-menu" type="button">Pesan</button>
+        </section>
     </footer>
 
     <script src="script.js"></script>
