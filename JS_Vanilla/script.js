@@ -63,6 +63,10 @@
         return { name, address };
     }
 
+    function createOrderMessage(buyer, orderLines) {
+        return `Halo Dapur Mamaneci\nNama: ${buyer.name}\nAlamat: ${buyer.address}\nsaya ingin memesan:\n${orderLines.join("\n")}`;
+    }
+
     function requireBuyerConfirmation() {
         const confirmButton = document.querySelector(".btn-konfirmasi-data");
         if (confirmButton.getAttribute("aria-pressed") !== "true") {
@@ -92,7 +96,7 @@
         }
 
         sendWhatsAppMessage(
-            `Halo Dapur Mamaneci, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n- ${product.name}: ${product.quantity} pcs`
+            createOrderMessage(buyer, [`- ${product.name}: ${product.quantity} pcs`])
         );
     }
 
@@ -127,7 +131,7 @@
         }
 
         sendWhatsAppMessage(
-            `Halo Dapur Mamaneci, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n${orderLines.join("\n")}`
+            createOrderMessage(buyer, orderLines)
         );
     }
 
