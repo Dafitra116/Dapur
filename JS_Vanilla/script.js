@@ -1,6 +1,6 @@
 (() => {
     // Isi nomor dengan kode negara tanpa tanda + atau spasi, contoh: "628123456789".
-    const whatsappNumber = "621992022984";
+    const whatsappNumber = "6281992022984";
 
     function sendWhatsAppMessage(message) {
         if (!/^\d{10,15}$/.test(whatsappNumber)) {
