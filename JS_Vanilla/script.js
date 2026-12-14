@@ -67,7 +67,7 @@
     }
 
     function createOrderMessage(buyer, orderLines, total) {
-        return `Halo Dapur Mamaneci\nNama: ${buyer.name}\nAlamat: ${buyer.address}\nsaya ingin memesan:\n${orderLines.join("\n")}\nTotal harga: ${formatCurrency(total)}`;
+        return `Halo Dapur Mamaneci  \u{1F917}\nNama      : ${buyer.name}\nAlamat    : ${buyer.address}\n\nsaya ingin memesan :\n${orderLines.join("\n")}\n\nTotal harga  : ${formatCurrency(total)}\nOngkir          :\nTotal bayar  :\n\nNo. Rek BCA 4760437404\na.n Deasi Afriyenti\n\nTerimakasih  \u{1F64F}`;
     }
 
     function requireBuyerConfirmation() {
