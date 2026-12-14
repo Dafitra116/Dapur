@@ -267,13 +267,6 @@ textarea.input-pembeli{
     font-weight: 700;
 }
 
-.stok-produk{
-    margin: 8px 0 0;
-    color: rgb(53, 53, 53);
-    font-family: system-ui, sans-serif;
-    font-size: 0.9rem;
-}
-
 .foto-rekomendasi{
     height: 260px;
     width: 260px;

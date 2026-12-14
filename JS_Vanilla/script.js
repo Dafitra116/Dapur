@@ -23,6 +23,14 @@
         return { name, quantity, quantityInput, unitPrice };
     }
 
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0
+        }).format(amount);
+    }
+
     function updateOrderTotal() {
         const products = new Map();
         document.querySelectorAll(".rekomendasi, .menu-item").forEach((card) => {
@@ -40,12 +48,7 @@
             (sum, product) => sum + product.quantity * product.unitPrice,
             0
         );
-        document.querySelector("#total-harga").textContent =
-            new Intl.NumberFormat("id-ID", {
-                style: "currency",
-                currency: "IDR",
-                maximumFractionDigits: 0
-            }).format(total);
+        document.querySelector("#total-harga").textContent = formatCurrency(total);
     }
 
     function getBuyerDetails() {
@@ -63,8 +66,8 @@
         return { name, address };
     }
 
-    function createOrderMessage(buyer, orderLines) {
-        return `Halo Dapur Mamaneci\nNama: ${buyer.name}\nAlamat: ${buyer.address}\nsaya ingin memesan:\n${orderLines.join("\n")}`;
+    function createOrderMessage(buyer, orderLines, total) {
+        return `Halo Dapur Mamaneci\nNama: ${buyer.name}\nAlamat: ${buyer.address}\nsaya ingin memesan:\n${orderLines.join("\n")}\nTotal harga: ${formatCurrency(total)}`;
     }
 
     function requireBuyerConfirmation() {
@@ -96,7 +99,11 @@
         }
 
         sendWhatsAppMessage(
-            createOrderMessage(buyer, [`- ${product.name}: ${product.quantity} pcs`])
+            createOrderMessage(
+                buyer,
+                [`- ${product.name}: ${product.quantity} pcs`],
+                product.unitPrice * product.quantity
+            )
         );
     }
 
@@ -109,9 +116,13 @@
         document.querySelectorAll(".rekomendasi, .menu-item").forEach((card) => {
             const product = getProductDetails(card);
             if (product.quantity > 0) {
+                const current = quantities.get(product.name);
                 quantities.set(
                     product.name,
-                    Math.max(quantities.get(product.name) || 0, product.quantity)
+                    {
+                        quantity: Math.max(current ? current.quantity : 0, product.quantity),
+                        unitPrice: product.unitPrice
+                    }
                 );
             }
         });
@@ -122,8 +133,12 @@
             return;
         }
 
-        const orderLines = Array.from(quantities, ([name, quantity]) =>
-            `- ${name}: ${quantity} pcs`
+        const orderLines = Array.from(quantities, ([name, product]) =>
+            `- ${name}: ${product.quantity} pcs`
+        );
+        const total = Array.from(quantities.values()).reduce(
+            (sum, product) => sum + product.quantity * product.unitPrice,
+            0
         );
         const buyer = getBuyerDetails();
         if (!buyer) {
@@ -131,7 +146,7 @@
         }
 
         sendWhatsAppMessage(
-            createOrderMessage(buyer, orderLines)
+            createOrderMessage(buyer, orderLines, total)
         );
     }
 
