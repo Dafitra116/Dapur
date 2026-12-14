@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dapur</title>
+    <title>Dapur Mamaneci</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,10 +11,10 @@
 </head>
 <body>
     <nav>
-        <h2>Dapur</h2>
+        <h2>Dapur Mamaneci</h2>
         <div class="navbar">
             <button class="btn-contact">
-                <img src="src/image.png" class="logo-wa" alt="">
+                <img src="src/logo-whatsapp.png" class="logo-wa" alt="">
                 Contact
             </button>
             <button class="btn-menu">Menu</button>
@@ -23,9 +23,9 @@
         </div>
     </nav>
     <header>
-        <h1>Dapur</h1>
-        <h1>makan enak beli enak</h1>
-        <p>beli enak disini enak banget</p>
+        <h1>Dapur Mamaneci</h1>
+        <h1>Keripik Kentang Renyah, Penuh Rasa</h1>
+        <p>Camilan gurih untuk menemani setiap momen.</p>
         <button class="btn-menu-header">Menu</button>
     </header>
     <main>
@@ -36,6 +36,10 @@
                     <h1 class="text-rekomendasi">Rekomendasi</h1>
                     <h2>Keripik Kentang Original</h2>
                     <p class="p-rekomendasi">keripik kentang + irisan cabai + bawang goreng + bumbu gurih</p>
+                    <div class="info-produk">
+                        <p class="harga-produk">Rp20.000</p>
+                        <p class="stok-produk">Stok: 3 pcs</p>
+                    </div>
                 </div>
                 <div class="pesan">
                     <button class="btn-pesan-rekomendasi">Pesan</button>
@@ -55,6 +59,10 @@
                         <div class="text">
                             <h2>Keripik Kentang Original</h2>
                             <p class="p-rekomendasi">Keripik kentang + irisan cabai + bawang goreng + bumbu gurih</p>
+                            <div class="info-produk">
+                                <p class="harga-produk">Rp20.000</p>
+                                <p class="stok-produk">Stok: 3 pcs</p>
+                            </div>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
@@ -70,6 +78,10 @@
                         <div class="text">
                             <h2>Keripik Kentang Balado</h2>
                             <p class="p-rekomendasi">Keripik kentang + cabai ulek</p>
+                            <div class="info-produk">
+                                <p class="harga-produk">Rp20.000</p>
+                                <p class="stok-produk">Stok: 3 pcs</p>
+                            </div>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
@@ -85,6 +97,10 @@
                         <div class="text">
                             <h2>Keripik Kentang Balado Teri</h2>
                             <p class="p-rekomendasi">Keripik kentang + cabai ulek + ikan teri</p>
+                            <div class="info-produk">
+                                <p class="harga-produk">Rp23.000</p>
+                                <p class="stok-produk">Stok: 3 pcs</p>
+                            </div>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
@@ -100,6 +116,10 @@
                         <div class="text">
                             <h2>Keripik Kentang Balado Donjer</h2>
                             <p class="p-rekomendasi">Keripik kentang + cabai ulek + daunn jeruk</p>
+                            <div class="info-produk">
+                                <p class="harga-produk">Rp20.000</p>
+                                <p class="stok-produk">Stok: 3 pcs</p>
+                            </div>
                         </div>
                         <div class="pesan">
                             <button class="btn-pesan-rekomendasi">Pesan</button>
@@ -128,10 +148,34 @@
                     <textarea id="alamat-pembeli" class="input-pembeli" rows="3" autocomplete="street-address" required></textarea>
                 </div>
             </div>
+            <div class="ringkasan-total">
+                <span>Total harga (belum termasuk harga ongkir)</span>
+                <strong id="total-harga" aria-live="polite">Rp0</strong>
+            </div>
             <button class="btn-konfirmasi-data" type="button" aria-pressed="false">Data sudah benar</button>
             <button class="btn-pesan btn-pesan-menu" type="button">Pesan</button>
         </section>
     </footer>
+    <div class="social" aria-label="Ikuti dan pesan Dapur Mamaneci">
+        <div class="social-links">
+            <a class="social-link social-whatsapp" href="https://wa.me/6281311167562" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Dapur Mamaneci">
+                <span class="social-icon"><img src="src/logo-whatsapp.png" alt="WhatsApp" class="logo"></span>
+                <span>WhatsApp</span>
+            </a>
+            <a class="social-link social-instagram" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Dapur Mamaneci">
+                <span class="social-icon"><img src="src/logo-instagram.png" alt="instagram" class="logo"></span>
+                <span>Instagram</span>
+            </a>
+            <a class="social-link social-grabfood" href="https://www.grab.com/id/food/" target="_blank" rel="noopener noreferrer" aria-label="Pesan Dapur Mamaneci lewat GrabFood">
+                <span class="social-icon"><img src="src/logo-grabfood.png" alt="GrabFood" class="logo"></span>
+                <span>GrabFood</span>
+            </a>
+            <a class="social-link social-gofood" href="https://gofood.co.id/" target="_blank" rel="noopener noreferrer" aria-label="Pesan Dapur Mamaneci lewat GoFood">
+                <span class="social-icon"><img src="src/logo-gofood.png" alt="gofood" class="logo"></span>
+                <span>GoFood</span>
+            </a>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

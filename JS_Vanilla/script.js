@@ -1,6 +1,5 @@
 (() => {
-    // Isi nomor dengan kode negara tanpa tanda + atau spasi, contoh: "628123456789".
-    const whatsappNumber = "6281992022984";
+    const whatsappNumber = "6281311167562";
 
     function sendWhatsAppMessage(message) {
         if (!/^\d{10,15}$/.test(whatsappNumber)) {
@@ -16,8 +15,37 @@
         const name = card.querySelector("h2").textContent.trim();
         const quantityInput = card.querySelector(".jumlah-rekomendasi");
         const quantity = Number.parseInt(quantityInput.value, 10) || 0;
+        const unitPrice = Number.parseInt(
+            card.querySelector(".harga-produk").textContent.replace(/\D/g, ""),
+            10
+        );
 
-        return { name, quantity, quantityInput };
+        return { name, quantity, quantityInput, unitPrice };
+    }
+
+    function updateOrderTotal() {
+        const products = new Map();
+        document.querySelectorAll(".rekomendasi, .menu-item").forEach((card) => {
+            const product = getProductDetails(card);
+            if (product.quantity > 0) {
+                const current = products.get(product.name);
+                products.set(product.name, {
+                    quantity: Math.max(current ? current.quantity : 0, product.quantity),
+                    unitPrice: product.unitPrice
+                });
+            }
+        });
+
+        const total = Array.from(products.values()).reduce(
+            (sum, product) => sum + product.quantity * product.unitPrice,
+            0
+        );
+        document.querySelector("#total-harga").textContent =
+            new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0
+            }).format(total);
     }
 
     function getBuyerDetails() {
@@ -64,7 +92,7 @@
         }
 
         sendWhatsAppMessage(
-            `Halo Dapur, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n- ${product.name}: ${product.quantity} pcs`
+            `Halo Dapur Mamaneci, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n- ${product.name}: ${product.quantity} pcs`
         );
     }
 
@@ -99,7 +127,7 @@
         }
 
         sendWhatsAppMessage(
-            `Halo Dapur, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n${orderLines.join("\n")}`
+            `Halo Dapur Mamaneci, saya ingin memesan:\nNama: ${buyer.name}\nAlamat: ${buyer.address}\n${orderLines.join("\n")}`
         );
     }
 
@@ -117,6 +145,7 @@
                 product.quantityInput.value = String(quantity);
             }
         });
+        updateOrderTotal();
     }
 
     function toggleBuyerDetailsLock(button) {
@@ -163,7 +192,7 @@
                 block: "start"
             });
         } else if (button.matches(".btn-contact")) {
-            sendWhatsAppMessage("Halo Dapur, saya ingin bertanya tentang menu.");
+            sendWhatsAppMessage("Halo Dapur Mamaneci, saya ingin bertanya tentang menu.");
         } else if (button.matches(".btn-pesan")) {
             orderSelectedProducts();
         } else if (button.matches(".btn-pesan-rekomendasi")) {
@@ -185,4 +214,6 @@
         const product = getProductDetails(card);
         synchronizeProductQuantity(product.name, product.quantity);
     });
+
+    updateOrderTotal();
 })();
