@@ -1,5 +1,5 @@
 (() => {
-    const whatsappNumber = "6281311167562";
+    const whatsappNumber = "6289664382479";
 
     function sendWhatsAppMessage(message) {
         if (!/^\d{10,15}$/.test(whatsappNumber)) {
@@ -7,14 +7,16 @@
             return;
         }
 
-        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        const normalizedMessage = message.normalize("NFC");
+        const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(normalizedMessage)}`;
         window.location.href = url;
     }
 
     function getProductDetails(card) {
         const name = card.querySelector("h2").textContent.trim();
         const quantityInput = card.querySelector(".jumlah-rekomendasi");
-        const quantity = Number.parseInt(quantityInput.value, 10) || 0;
+        const parsedQuantity = Number.parseInt(quantityInput.value, 10);
+        const quantity = Number.isFinite(parsedQuantity) ? Math.max(0, parsedQuantity) : 0;
         const unitPrice = Number.parseInt(
             card.querySelector(".harga-produk").textContent.replace(/\D/g, ""),
             10
