@@ -98,9 +98,12 @@ header{
     color: antiquewhite;
 }
 
-header h1{
+header h1,
+header h2{
     font-size: clamp(2rem, 6vw, 3rem);
     line-height: 1.1;
+    color: antiquewhite;
+    font-weight: 700;
 }
 
 .btn-menu-header{
@@ -254,6 +257,9 @@ textarea.input-pembeli{
 
 .text-rekomendasi{
     font-family: oswald;
+    font-size: 2em;
+    font-weight: 700;
+    color: inherit;
     text-decoration: underline;
 }
 

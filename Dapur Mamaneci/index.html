@@ -24,6 +24,79 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FoodEstablishment",
+      "name": "Dapur Mamaneci",
+      "description": "Pesan keripik kentang renyah Dapur Mamaneci, tersedia Original, Balado, Balado Teri, dan Balado Daun Jeruk, di Pondok Aren, Tangerang Selatan.",
+      "url": "https://dapurmamaneci.netlify.app/",
+      "image": "https://dapurmamaneci.netlify.app/src/Logo-background.jpg",
+      "telephone": "+6289664382479",
+      "servesCuisine": "Indonesian Snacks",
+      "priceRange": "Rp20.000 - Rp23.000",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pondok Aren",
+        "addressRegion": "Tangerang Selatan, Banten",
+        "addressCountry": "ID"
+      },
+      "sameAs": [
+        "https://www.instagram.com/dapurmamaneci?dmpr=ZXltdGlkaHhwMTdo",
+        "https://r.grab.com/o/Tk3sFeHm",
+        "https://gofood.co.id/jakarta/restaurant/dapur-mamaneci-05fcc7ee-f765-4080-b88c-381169dda11d"
+      ],
+      "hasMenu": {
+        "@type": "Menu",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "Keripik Kentang Original",
+            "description": "Keripik kentang + irisan cabai + bawang goreng + bumbu gurih",
+            "image": "https://dapurmamaneci.netlify.app/src/kentang-original.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20000",
+              "priceCurrency": "IDR"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Keripik Kentang Balado",
+            "description": "Keripik kentang + cabai ulek",
+            "image": "https://dapurmamaneci.netlify.app/src/kentang-balado.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20000",
+              "priceCurrency": "IDR"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Keripik Kentang Balado Teri",
+            "description": "Keripik kentang + cabai ulek + ikan teri",
+            "image": "https://dapurmamaneci.netlify.app/src/kentang-balado-teri.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "23000",
+              "priceCurrency": "IDR"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Keripik Kentang Balado Donjer",
+            "description": "Keripik kentang + cabai ulek + daun jeruk",
+            "image": "https://dapurmamaneci.netlify.app/src/kentang-balado-donjer.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "20000",
+              "priceCurrency": "IDR"
+            }
+          }
+        ]
+      }
+    }
+    </script>
 </head>
 <body>
     <nav>
@@ -40,7 +113,7 @@
     </nav>
     <header>
         <h1>Dapur Mamaneci</h1>
-        <h1>Keripik Kentang Renyah, Penuh Rasa</h1>
+        <h2>Keripik Kentang Renyah, Penuh Rasa</h2>
         <p id="camilan">Camilan Gurih Untuk Menemani Setiap Momen.</p>
         <p id="alamat">Pondok Aren - Tangerang Selatan</p>
         <button class="btn-menu-header">Menu</button>
@@ -50,7 +123,7 @@
             <img class="foto-rekomendasi" src="src/kentang-original.jpg" alt="Keripik Kentang Original">
             <div class="pesan-rekomendasi">
                 <div class="text">
-                    <h1 class="text-rekomendasi">Rekomendasi</h1>
+                    <h2 class="text-rekomendasi">Rekomendasi</h2>
                     <h2>Keripik Kentang Original</h2>
                     <p class="p-rekomendasi">keripik kentang + irisan cabai + bawang goreng + bumbu gurih</p>
                     <div class="info-produk">
@@ -67,7 +140,7 @@
         </div>
 
         <div class="menu">
-            <h1 class="text-rekomendasi">Menu</h1>
+            <h2 class="text-rekomendasi">Menu</h2>
             <div class="menu-list">
                 <div class="menu-item">
                     <img class="foto-menu" src="src/kentang-original.jpg" alt="Keripik Kentang Original">
@@ -147,7 +220,7 @@
     <footer>
         <section class="data-pembeli" aria-labelledby="judul-data-pembeli">
             <div class="judul-data-pembeli">
-                <h1 id="judul-data-pembeli" class="text-rekomendasi">Data Pembeli</h1>
+                <h2 id="judul-data-pembeli" class="text-rekomendasi">Data Pembeli</h2>
                 <p>Lengkapi informasi ini untuk pesanan Anda.</p>
             </div>
             <div class="kolom-data-pembeli">
